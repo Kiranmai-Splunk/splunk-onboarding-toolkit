@@ -1,0 +1,32 @@
+# Example onboarding spec for two synthetic data sources.
+# All hosts, paths and values are fictional.
+app: TA-acme-onboarding
+sourcetypes:
+  - name: acme:app:json
+    index: app_acme
+    monitor: /var/log/acme/app/*.log
+    line_breaker: '([\r\n]+)(?=\{)'
+    time_prefix: '"ts":\s*"'
+    time_format: '%Y-%m-%dT%H:%M:%S.%3N'
+    max_timestamp_lookahead: 25
+    truncate: 20000
+    kv_mode: json
+    drop_regex: '"level":\s*"DEBUG"'
+    masks:
+      - name: mask_card
+        sed: 's/"card":\s*"\d{12}(\d{4})"/"card":"XXXXXXXXXXXX\1"/g'
+
+  - name: acme:firewall
+    index: netfw
+    monitor: /var/log/remote/fw/*.log
+    line_breaker: '([\r\n]+)'
+    time_prefix: '^'
+    time_format: '%b %d %H:%M:%S'
+    max_timestamp_lookahead: 16
+    truncate: 4096
+    tz: UTC
+    extractions:
+      - name: fw_action
+        regex: 'action=(?<action>\w+)'
+      - name: fw_src_dest
+        regex: 'src=(?<src_ip>[\d.]+)\s+dst=(?<dest_ip>[\d.]+)\s+dpt=(?<dest_port>\d+)'
