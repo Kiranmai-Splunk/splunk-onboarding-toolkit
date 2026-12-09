@@ -1,0 +1,24 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Lint example spec
+        run: onboard lint specs/example_app.yaml
+      - name: Dry-run example samples
+        run: |
+          onboard dryrun specs/example_app.yaml acme:app:json samples/acme_app.log
+          onboard dryrun specs/example_app.yaml acme:firewall samples/acme_fw.log
