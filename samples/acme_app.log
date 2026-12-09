@@ -1,0 +1,4 @@
+{"ts": "2026-11-02T14:01:07.123", "level": "INFO", "svc": "checkout", "msg": "order placed", "order_id": "A-1001", "latency_ms": 182}
+{"ts": "2026-11-02T14:01:07.456", "level": "DEBUG", "svc": "checkout", "msg": "cache hit"}
+{"ts": "2026-11-02T14:01:08.010", "level": "ERROR", "svc": "payments", "msg": "gateway timeout", "card": "4111111111111111", "latency_ms": 5003}
+{"ts": "2026-11-02T14:01:09.777", "level": "WARN", "svc": "inventory", "msg": "low stock", "sku": "SKU-77"}
